@@ -41,6 +41,7 @@ class _c_vmfs(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             timeLo: _c_vmfs.uint32 | None = ...,
             timeHi: _c_vmfs.uint32 | None = ...,
             rand: _c_vmfs.uint16 | None = ...,
@@ -62,6 +63,7 @@ class _c_vmfs(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             type: _c_vmfs.uint8 | None = ...,
             len: _c_vmfs.uint8 | None = ...,
             lun: _c_vmfs.uint16 | None = ...,
@@ -81,7 +83,7 @@ class _c_vmfs(__cs__.cstruct):
     class FS3_VolAddress(__cs__.Structure):
         offset: _c_vmfs.uint64
         @overload
-        def __init__(self, offset: _c_vmfs.uint64 | None = ...): ...
+        def __init__(self, /, offset: _c_vmfs.uint64 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -136,7 +138,7 @@ class _c_vmfs(__cs__.cstruct):
     class FDS_VolInfo(__cs__.Structure):
         id: __cs__.CharArray
         @overload
-        def __init__(self, id: __cs__.CharArray | None = ...): ...
+        def __init__(self, /, id: __cs__.CharArray | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -144,7 +146,7 @@ class _c_vmfs(__cs__.cstruct):
         value: _c_vmfs.uint64
         checksumGen: _c_vmfs.uint64
         @overload
-        def __init__(self, value: _c_vmfs.uint64 | None = ..., checksumGen: _c_vmfs.uint64 | None = ...): ...
+        def __init__(self, /, value: _c_vmfs.uint64 | None = ..., checksumGen: _c_vmfs.uint64 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -206,6 +208,7 @@ class _c_vmfs(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             magic: _c_vmfs.uint32 | None = ...,
             majorVersion: _c_vmfs.uint32 | None = ...,
             minorVersion: _c_vmfs.uint8 | None = ...,
@@ -295,6 +298,7 @@ class _c_vmfs(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             resourcesPerCluster: _c_vmfs.uint32 | None = ...,
             clustersPerGroup: _c_vmfs.uint32 | None = ...,
             clusterGroupOffset: _c_vmfs.uint32 | None = ...,
@@ -330,6 +334,7 @@ class _c_vmfs(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             clusterNum: _c_vmfs.uint32 | None = ...,
             totalResources: _c_vmfs.uint32 | None = ...,
             freeResources: _c_vmfs.uint32 | None = ...,
@@ -354,6 +359,7 @@ class _c_vmfs(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             _pad: __cs__.CharArray | None = ...,
             signature: _c_vmfs.uint32 | None = ...,
             priority: _c_vmfs.uint32 | None = ...,
@@ -370,7 +376,7 @@ class _c_vmfs(__cs__.cstruct):
     class FS3_HBGen(__cs__.Structure):
         gen: _c_vmfs.uint64
         @overload
-        def __init__(self, gen: _c_vmfs.uint64 | None = ...): ...
+        def __init__(self, /, gen: _c_vmfs.uint64 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -381,6 +387,7 @@ class _c_vmfs(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             hbAddr: _c_vmfs.FS3_VolAddress | None = ...,
             hbGen: _c_vmfs.FS3_HBGen | None = ...,
             uid: _c_vmfs.UUID | None = ...,
@@ -398,21 +405,7 @@ class _c_vmfs(__cs__.cstruct):
         owner: _c_vmfs.UUID
         mtime: _c_vmfs.uint64
         numHolders: _c_vmfs.uint32
-        class FS3_LockHolder(__cs__.Structure):
-            hbAddr: _c_vmfs.FS3_VolAddress
-            hbGen: _c_vmfs.FS3_HBGen
-            uid: _c_vmfs.UUID
-            @overload
-            def __init__(
-                self,
-                hbAddr: _c_vmfs.FS3_VolAddress | None = ...,
-                hbGen: _c_vmfs.FS3_HBGen | None = ...,
-                uid: _c_vmfs.UUID | None = ...,
-            ): ...
-            @overload
-            def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
-
-        holders: __cs__.Array[FS3_LockHolder]
+        holders: __cs__.Array[_c_vmfs.FS3_LockHolder]
         _unk: __cs__.CharArray
         gblNumHolders: _c_vmfs.uint32
         gblGen: _c_vmfs.uint64
@@ -420,6 +413,7 @@ class _c_vmfs(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             type: _c_vmfs.uint32 | None = ...,
             addr: _c_vmfs.FS3_VolAddress | None = ...,
             hbAddr: _c_vmfs.FS3_VolAddress | None = ...,
@@ -429,7 +423,7 @@ class _c_vmfs(__cs__.cstruct):
             owner: _c_vmfs.UUID | None = ...,
             mtime: _c_vmfs.uint64 | None = ...,
             numHolders: _c_vmfs.uint32 | None = ...,
-            holders: __cs__.Array[FS3_LockHolder] | None = ...,
+            holders: __cs__.Array[_c_vmfs.FS3_LockHolder] | None = ...,
             _unk: __cs__.CharArray | None = ...,
             gblNumHolders: _c_vmfs.uint32 | None = ...,
             gblGen: _c_vmfs.uint64 | None = ...,
@@ -457,6 +451,7 @@ class _c_vmfs(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             state: _c_vmfs.uint32 | None = ...,
             addr: _c_vmfs.FS3_VolAddress | None = ...,
             hbGen: _c_vmfs.FS3_HBGen | None = ...,
@@ -521,6 +516,7 @@ class _c_vmfs(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             descAddr: _c_vmfs.uint32 | None = ...,
             generation: _c_vmfs.uint32 | None = ...,
             linkCount: _c_vmfs.uint32 | None = ...,
@@ -569,7 +565,7 @@ class _c_vmfs(__cs__.cstruct):
     class FS3_RawDiskMap(__cs__.Structure):
         diskId: _c_vmfs.SCSI_DiskId
         @overload
-        def __init__(self, diskId: _c_vmfs.SCSI_DiskId | None = ...): ...
+        def __init__(self, /, diskId: _c_vmfs.SCSI_DiskId | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -581,6 +577,7 @@ class _c_vmfs(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             type: _c_vmfs.FS3_DescriptorType | None = ...,
             descAddr: _c_vmfs.uint32 | None = ...,
             generation: _c_vmfs.uint32 | None = ...,
@@ -606,6 +603,7 @@ class _c_vmfs(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             type: _c_vmfs.FS3_DescriptorType | None = ...,
             address: _c_vmfs.uint32 | None = ...,
             generation: _c_vmfs.uint32 | None = ...,
@@ -632,6 +630,7 @@ class _c_vmfs(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             version: _c_vmfs.uint32 | None = ...,
             numEntries: _c_vmfs.uint32 | None = ...,
             numAllocated: _c_vmfs.uint32 | None = ...,
@@ -655,6 +654,7 @@ class _c_vmfs(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             version: _c_vmfs.uint16 | None = ...,
             type: _c_vmfs.uint16 | None = ...,
             totalSlots: _c_vmfs.uint16 | None = ...,
@@ -668,7 +668,7 @@ class _c_vmfs(__cs__.cstruct):
         location: _c_vmfs.uint32
         hash: _c_vmfs.uint16
         @overload
-        def __init__(self, location: _c_vmfs.uint32 | None = ..., hash: _c_vmfs.uint16 | None = ...): ...
+        def __init__(self, /, location: _c_vmfs.uint32 | None = ..., hash: _c_vmfs.uint16 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -678,26 +678,19 @@ class _c_vmfs(__cs__.cstruct):
         freeLinks: _c_vmfs.uint8
         nextFreeIdx: _c_vmfs.uint8
         pad1: _c_vmfs.uint8
-        class FS6_DirLink(__cs__.Structure):
-            location: _c_vmfs.uint32
-            hash: _c_vmfs.uint16
-            @overload
-            def __init__(self, location: _c_vmfs.uint32 | None = ..., hash: _c_vmfs.uint16 | None = ...): ...
-            @overload
-            def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
-
-        links: __cs__.Array[FS6_DirLink]
+        links: __cs__.Array[_c_vmfs.FS6_DirLink]
         nextGroup: _c_vmfs.uint32
         pad2: _c_vmfs.uint16
         @overload
         def __init__(
             self,
+            /,
             hashIndex: _c_vmfs.uint16 | None = ...,
             totalLinks: _c_vmfs.uint8 | None = ...,
             freeLinks: _c_vmfs.uint8 | None = ...,
             nextFreeIdx: _c_vmfs.uint8 | None = ...,
             pad1: _c_vmfs.uint8 | None = ...,
-            links: __cs__.Array[FS6_DirLink] | None = ...,
+            links: __cs__.Array[_c_vmfs.FS6_DirLink] | None = ...,
             nextGroup: _c_vmfs.uint32 | None = ...,
             pad2: _c_vmfs.uint16 | None = ...,
         ): ...
