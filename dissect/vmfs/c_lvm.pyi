@@ -10,14 +10,17 @@ class _c_lvm(__cs__.cstruct):
     LVM_INITIAL_MAJOR_VERSION: Literal[3] = ...
     LVM_MAJOR_VERSION_ESX60: Literal[6] = ...
     LVM_MAJOR_VERSION_ESX50: Literal[5] = ...
-    LVM_IS_LVM6: Literal["((majorVersion == LVM_MAJOR_VERSION_ESX60) ? TRUE : FALSE)"] = ...
+    LVM_IS_LVM6: Literal["(majorVersion)((majorVersion == LVM_MAJOR_VERSION_ESX60) ? TRUE : FALSE)"] = ...
     LVM_DEV_HEADER_OFFSET: Literal[1048576] = ...
     LVM_MD_ALIGNMENT_DEFAULT: Literal[4096] = ...
     LVM_MAX_VOLUME_LABEL_LENGTH: Literal[64] = ...
     LVM_SIZEOF_LVM_DEVMETA_LVM5: Literal[512] = ...
-    LVM_SIZEOF_LVM_DEVMETA_LVM6: Literal["(mdAlignment)"] = ...
+    LVM_SIZEOF_LVM_DEVMETA_LVM6: Literal["(mdAlignment)    (mdAlignment)"] = ...
     LVM_SIZEOF_LVM_DEVMETA: Literal[
-        "(LVM_IS_LVM6(majorVersion) ? LVM_SIZEOF_LVM_DEVMETA_LVM6(mdAlignment) : LVM_SIZEOF_LVM_DEVMETA_LVM5)"
+        (
+            "(majorVersion,mdAlignment)"
+            "(LVM_IS_LVM6(majorVersion) ? LVM_SIZEOF_LVM_DEVMETA_LVM6(mdAlignment) : LVM_SIZEOF_LVM_DEVMETA_LVM5)"
+        )
     ] = ...
     LVM_SIZEOF_EXTVOLMETA: Literal[256] = ...
     LVM_SIZEOF_VTENTRY: Literal[512] = ...
@@ -26,7 +29,7 @@ class _c_lvm(__cs__.cstruct):
     LVM_MAX_VOLUMES_PER_DEV_LVM5: Literal[512] = ...
     LVM_MAX_VOLUMES_PER_DEV_LVM6: Literal[1] = ...
     LVM_MAX_VOLUMES_PER_DEV: Literal[
-        "(LVM_IS_LVM6(majorVersion) ? LVM_MAX_VOLUMES_PER_DEV_LVM6 : LVM_MAX_VOLUMES_PER_DEV_LVM5)"
+        "(majorVersion) (LVM_IS_LVM6(majorVersion) ? LVM_MAX_VOLUMES_PER_DEV_LVM6 : LVM_MAX_VOLUMES_PER_DEV_LVM5)"
     ] = ...
     LVM_UNUSED_MD_SECTORS_LVM5: Literal[512] = ...
     LVM_UNUSED_MD_SECTORS_LVM6: Literal[1023] = ...
@@ -34,12 +37,17 @@ class _c_lvm(__cs__.cstruct):
     LVM_UNUSED_MD_SIZE_LVM6: Literal[523776] = ...
     LVM_RESERVED_SIZE_LVM5: Literal[253952] = ...
     LVM_RESERVED_SIZE_LVM6: Literal[515584] = ...
-    LVM_RESERVED_SIZE: Literal["(LVM_IS_LVM6(majorVersion) ? LVM_RESERVED_SIZE_LVM6 : LVM_RESERVED_SIZE_LVM5)"] = ...
+    LVM_RESERVED_SIZE: Literal[
+        "(majorVersion) (LVM_IS_LVM6(majorVersion) ? LVM_RESERVED_SIZE_LVM6 : LVM_RESERVED_SIZE_LVM5)"
+    ] = ...
     LVM_PES_PER_BITMAP: Literal[8192] = ...
     LVM_PE_BITMAP_SIZE_LVM5: Literal[1024] = ...
-    LVM_PE_BITMAP_SIZE_LVM6: Literal["(MAX(mdAlignment, LVM_PE_BITMAP_SIZE_LVM5))"] = ...
+    LVM_PE_BITMAP_SIZE_LVM6: Literal["(mdAlignment)    (MAX(mdAlignment, LVM_PE_BITMAP_SIZE_LVM5))"] = ...
     LVM_PE_BITMAP_SIZE: Literal[
-        "(LVM_IS_LVM6(majorVersion) ? LVM_PE_BITMAP_SIZE_LVM6(mdAlignment) : LVM_PE_BITMAP_SIZE_LVM5)"
+        (
+            "(majorVersion,mdAlignment)"
+            "(LVM_IS_LVM6(majorVersion) ? LVM_PE_BITMAP_SIZE_LVM6(mdAlignment) : LVM_PE_BITMAP_SIZE_LVM5)"
+        )
     ] = ...
     Bool: TypeAlias = _c_lvm.uint8
     class LVM_VolState(__cs__.Enum):
@@ -57,6 +65,7 @@ class _c_lvm(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             timeLo: _c_lvm.uint32 | None = ...,
             timeHi: _c_lvm.uint32 | None = ...,
             rand: _c_lvm.uint16 | None = ...,
@@ -78,6 +87,7 @@ class _c_lvm(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             type: _c_lvm.uint8 | None = ...,
             len: _c_lvm.uint8 | None = ...,
             lun: _c_lvm.uint16 | None = ...,
@@ -117,6 +127,7 @@ class _c_lvm(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             magic: _c_lvm.uint32 | None = ...,
             majorVersion: _c_lvm.uint32 | None = ...,
             minorVersion: _c_lvm.uint32 | None = ...,
@@ -151,6 +162,7 @@ class _c_lvm(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             magic: _c_lvm.uint32 | None = ...,
             numPEMaps: _c_lvm.uint32 | None = ...,
             dataOffset: _c_lvm.uint64 | None = ...,
@@ -163,7 +175,7 @@ class _c_lvm(__cs__.cstruct):
         uuid: _c_lvm.UUID
         snapID: _c_lvm.uint32
         @overload
-        def __init__(self, uuid: _c_lvm.UUID | None = ..., snapID: _c_lvm.uint32 | None = ...): ...
+        def __init__(self, /, uuid: _c_lvm.UUID | None = ..., snapID: _c_lvm.uint32 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -177,6 +189,7 @@ class _c_lvm(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             logicalSize: _c_lvm.uint64 | None = ...,
             generation: _c_lvm.uint64 | None = ...,
             state: _c_lvm.LVM_VolState | None = ...,
@@ -194,6 +207,7 @@ class _c_lvm(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             numDevs: _c_lvm.uint32 | None = ...,
             pad: __cs__.CharArray | None = ...,
             consumedPEs: _c_lvm.uint32 | None = ...,
@@ -213,6 +227,7 @@ class _c_lvm(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             volMeta: _c_lvm.LVM_VolMetadata | None = ...,
             volumeID: _c_lvm.uint32 | None = ...,
             numPEs: _c_lvm.uint32 | None = ...,
@@ -228,7 +243,7 @@ class _c_lvm(__cs__.cstruct):
     class LVM_VolTableEntry(__cs__.Structure):
         volDesc: _c_lvm.LVM_VolDescriptor
         @overload
-        def __init__(self, volDesc: _c_lvm.LVM_VolDescriptor | None = ...): ...
+        def __init__(self, /, volDesc: _c_lvm.LVM_VolDescriptor | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -242,6 +257,7 @@ class _c_lvm(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             peID: _c_lvm.uint32 | None = ...,
             volumeID: _c_lvm.uint32 | None = ...,
             pOffset: _c_lvm.uint64 | None = ...,
@@ -256,14 +272,14 @@ class _c_lvm(__cs__.cstruct):
         used: _c_lvm.uint8
         peDesc: _c_lvm.LVM_PEDescriptor
         @overload
-        def __init__(self, used: _c_lvm.uint8 | None = ..., peDesc: _c_lvm.LVM_PEDescriptor | None = ...): ...
+        def __init__(self, /, used: _c_lvm.uint8 | None = ..., peDesc: _c_lvm.LVM_PEDescriptor | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
     class LVM_SDTableEntry(__cs__.Structure):
         deviceName: __cs__.CharArray
         @overload
-        def __init__(self, deviceName: __cs__.CharArray | None = ...): ...
+        def __init__(self, /, deviceName: __cs__.CharArray | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
